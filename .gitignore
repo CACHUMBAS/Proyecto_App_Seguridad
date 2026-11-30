@@ -1,0 +1,13 @@
+# Secretos locales
+.env
+.env.*
+!.env.example
+
+# Dependencias y archivos generados
+node_modules/
+dist/
+build/
+coverage/
+.vercel/
+.netlify/
+*.log
