@@ -62,6 +62,47 @@ export function parseOrdering(raw) {
 }
 
 /**
+ * Validates and bounds a search query string.
+ */
+export function parseSearchTerm(raw) {
+  if (raw === undefined || raw === null) {
+    return { ok: true, value: '' };
+  }
+  const value = String(raw).trim();
+  if (!value) {
+    return { ok: true, value: '' };
+  }
+  if (/[\x00-\x1f\x7f]/.test(value)) {
+    return { ok: false, error: 'El término de búsqueda contiene caracteres no válidos.' };
+  }
+  if (value.length > 100) {
+    return { ok: false, error: 'El término de búsqueda no puede superar los 100 caracteres.' };
+  }
+  return { ok: true, value };
+}
+
+/**
+ * Validates comma-separated filter IDs or slugs against a strict allowlist pattern.
+ */
+export function parseFilterList(raw, name, { numericOnly = false } = {}) {
+  if (raw === undefined || raw === null) {
+    return { ok: true, value: '' };
+  }
+  const value = String(raw).trim();
+  if (!value) {
+    return { ok: true, value: '' };
+  }
+  if (value.length > 80) {
+    return { ok: false, error: `El parámetro "${name}" excede la longitud permitida.` };
+  }
+  const pattern = numericOnly ? /^\d+(,\d+)*$/ : /^[a-z0-9-]+(,[a-z0-9-]+)*$/i;
+  if (!pattern.test(value)) {
+    return { ok: false, error: `El parámetro "${name}" tiene un formato inválido.` };
+  }
+  return { ok: true, value };
+}
+
+/**
  * Sets standard security headers for API JSON responses.
  */
 export function applyApiSecurityHeaders(res, cacheControl = 'no-store') {
@@ -211,6 +252,22 @@ export function normalizeGamesListResponse(rawgData, { page = 1, pageSize = DEFA
     hasNext: Boolean(rawgData?.next) && page < totalPages,
     hasPrevious: Boolean(rawgData?.previous) && page > 1,
     results: items
+  };
+}
+
+/**
+ * Normalizes lookup lists (genres, platforms) without exposing upstream pagination URLs.
+ */
+export function normalizeLookupListResponse(rawgData) {
+  const results = Array.isArray(rawgData?.results) ? rawgData.results : [];
+  return {
+    results: results
+      .filter((item) => item && item.id && typeof item.name === 'string')
+      .map((item) => ({
+        id: item.id,
+        slug: typeof item.slug === 'string' ? item.slug : String(item.id),
+        name: item.name
+      }))
   };
 }
 

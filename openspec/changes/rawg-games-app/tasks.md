@@ -17,9 +17,9 @@
 
 ## 3. Buscador y Filtros (`feature/search-filters`)
 
-- [ ] 3.1 Exponer endpoints proxy `api/genres.js` y `api/platforms.js` reutilizando `api/_lib/rawgClient.js` con validación de método y manejo de errores `401`/`429`, verificados con tests unitarios
-- [ ] 3.2 Ampliar `api/games.js` y `src/services/gamesApi.js` para soportar `search`, `genres` y `platforms` validados y acotados, verificando casos válidos e inválidos en tests
-- [ ] 3.3 Implementar `SearchFilterBar` (`src/components/SearchFilterBar.jsx`) con buscador por nombre (debounce y envío), selectores de género y plataforma, botón de limpieza y reinicio a página 1, verificando el flujo completo con tests de componente
+- [x] 3.1 Exponer endpoints proxy `api/genres.js` y `api/platforms.js` reutilizando `api/_lib/rawgClient.js` con validación de método y manejo de errores `401`/`429`, verificados con tests unitarios
+- [x] 3.2 Ampliar `api/games.js` y `src/services/gamesApi.js` para soportar `search`, `genres` y `platforms` validados y acotados, verificando casos válidos e inválidos en tests
+- [x] 3.3 Implementar `SearchFilterBar` (`src/components/SearchFilterBar.jsx`) con buscador por nombre (debounce y envío), selectores de género y plataforma, botón de limpieza y reinicio a página 1, verificando el flujo completo con tests de componente
 
 ## 4. Ficha de Detalle y Sanitización DOM (`feature/game-detail`)
 
