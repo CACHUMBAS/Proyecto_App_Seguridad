@@ -11,9 +11,9 @@
 
 ## 2. Catálogo y Tarjetas de Videojuegos (`feature/game-cards`)
 
-- [ ] 2.1 Implementar utilidades de sanitización segura de URLs (`sanitizeHttpsUrl`) y formateo seguro en `src/utils/sanitize.js`, verificando con tests unitarios el bloqueo de esquemas `javascript:` y `data:`
-- [ ] 2.2 Implementar el componente modular `GameCard` (`src/components/GameCard.jsx`) mostrando portada validada, título escapado por React, puntuación Metacritic (con fallback `N/A`) y plataformas
-- [ ] 2.3 Integrar `GameCard` en la cuadrícula responsiva del catálogo (`src/pages/CatalogPage.jsx`) junto con `Pagination` y estados de carga/error, y verificar con tests de componentes (Testing Library) y `npm run build`
+- [x] 2.1 Implementar utilidades de sanitización segura de URLs (`sanitizeHttpsUrl`) y formateo seguro en `src/utils/sanitize.js`, verificando con tests unitarios el bloqueo de esquemas `javascript:` y `data:`
+- [x] 2.2 Implementar el componente modular `GameCard` (`src/components/GameCard.jsx`) mostrando portada validada, título escapado por React, puntuación Metacritic (con fallback `N/A`) y plataformas
+- [x] 2.3 Integrar `GameCard` en la cuadrícula responsiva del catálogo (`src/pages/CatalogPage.jsx`) junto con `Pagination` y estados de carga/error, y verificar con tests de componentes (Testing Library) y `npm run build`
 
 ## 3. Buscador y Filtros (`feature/search-filters`)
 
