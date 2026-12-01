@@ -1,4 +1,5 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import CatalogPage from '../src/pages/CatalogPage.jsx';
 
@@ -62,7 +63,11 @@ describe('SearchFilterBar and CatalogPage filtering', () => {
       }
     });
 
-    render(<CatalogPage />);
+    render(
+      <MemoryRouter>
+        <CatalogPage />
+      </MemoryRouter>
+    );
 
     expect(await screen.findByText('Elden Ring')).toBeInTheDocument();
 
@@ -118,7 +123,11 @@ describe('SearchFilterBar and CatalogPage filtering', () => {
       })
     });
 
-    render(<CatalogPage />);
+    render(
+      <MemoryRouter>
+        <CatalogPage />
+      </MemoryRouter>
+    );
     expect(await screen.findByText('Elden Ring')).toBeInTheDocument();
 
     const searchInput = screen.getByLabelText('Buscar por nombre');

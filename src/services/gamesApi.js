@@ -71,3 +71,8 @@ export async function fetchGenres({ signal } = {}) {
 export async function fetchPlatforms({ signal } = {}) {
   return requestProxyJson('/api/platforms', { signal });
 }
+
+export async function fetchGameDetail(idOrSlug, { signal } = {}) {
+  const cleanId = encodeURIComponent(String(idOrSlug || '').trim());
+  return requestProxyJson(`/api/games/${cleanId}`, { signal });
+}

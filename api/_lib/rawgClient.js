@@ -103,6 +103,20 @@ export function parseFilterList(raw, name, { numericOnly = false } = {}) {
 }
 
 /**
+ * Validates a game numeric ID or slug against path traversal and unexpected characters.
+ */
+export function parseGameId(raw) {
+  if (typeof raw !== 'string' && typeof raw !== 'number') {
+    return { ok: false, error: 'Identificador de videojuego requerido.' };
+  }
+  const value = String(raw).trim();
+  if (!value || value.length > 120 || !/^[a-z0-9-]+$/i.test(value)) {
+    return { ok: false, error: 'Identificador de videojuego inválido.' };
+  }
+  return { ok: true, value };
+}
+
+/**
  * Sets standard security headers for API JSON responses.
  */
 export function applyApiSecurityHeaders(res, cacheControl = 'no-store') {
@@ -268,6 +282,48 @@ export function normalizeLookupListResponse(rawgData) {
         slug: typeof item.slug === 'string' ? item.slug : String(item.id),
         name: item.name
       }))
+  };
+}
+
+/**
+ * Normalizes a single RAWG game detail payload, validating external URLs.
+ */
+export function normalizeGameDetailResponse(game) {
+  return {
+    id: game?.id,
+    slug: typeof game?.slug === 'string' ? game.slug : String(game?.id ?? ''),
+    name: typeof game?.name === 'string' ? game.name : 'Sin título',
+    released: typeof game?.released === 'string' ? game.released : null,
+    backgroundImage: toSafeHttpsUrl(game?.background_image),
+    backgroundImageAdditional: toSafeHttpsUrl(game?.background_image_additional),
+    metacritic: typeof game?.metacritic === 'number' ? game.metacritic : null,
+    rating: typeof game?.rating === 'number' ? game.rating : null,
+    playtime: typeof game?.playtime === 'number' ? game.playtime : null,
+    esrbRating: typeof game?.esrb_rating?.name === 'string' ? game.esrb_rating.name : null,
+    website: toSafeHttpsUrl(game?.website),
+    metacriticUrl: toSafeHttpsUrl(game?.metacritic_url),
+    description: typeof game?.description === 'string' ? game.description : '',
+    descriptionRaw: typeof game?.description_raw === 'string' ? game.description_raw : '',
+    platforms: Array.isArray(game?.platforms)
+      ? game.platforms
+          .map((entry) => entry?.platform?.name)
+          .filter((name) => typeof name === 'string' && name.length > 0)
+      : [],
+    genres: Array.isArray(game?.genres)
+      ? game.genres
+          .map((genre) => genre?.name)
+          .filter((name) => typeof name === 'string' && name.length > 0)
+      : [],
+    developers: Array.isArray(game?.developers)
+      ? game.developers
+          .map((dev) => dev?.name)
+          .filter((name) => typeof name === 'string' && name.length > 0)
+      : [],
+    publishers: Array.isArray(game?.publishers)
+      ? game.publishers
+          .map((pub) => pub?.name)
+          .filter((name) => typeof name === 'string' && name.length > 0)
+      : []
   };
 }
 
