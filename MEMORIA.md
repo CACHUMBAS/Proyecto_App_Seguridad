@@ -6,7 +6,8 @@
 - **Tablero GitHub Project (Kanban):** https://github.com/users/CACHUMBAS/projects/1
 - **Especificaciones OpenSpec:** [openspec/changes/rawg-games-app/](file:///c:/Users/ffran/OneDrive/Datos%20adjuntos/Desktop/ProyectoAppSeguridad/openspec/changes/rawg-games-app/proposal.md)
 - **Comparativa de plataformas:** [docs/platform-comparison.md](./docs/platform-comparison.md)
-- **URL pública en producción:** *Pendiente de completar tras el despliegue y verificación en Vercel (Tarea 5.3).*
+- **URL pública en producción:** https://appseguridad.vercel.app
+- **Proyecto en Vercel:** `appseguridad` (equipo `cachumbas1`, variable secreta `RAWG_API_KEY` en *Production* y *Preview*).
 
 ---
 
@@ -37,7 +38,9 @@ Se eligió **Vercel** porque encaja de forma nativa con nuestra arquitectura **R
 
 1. **En el repositorio:** `.gitignore` bloquea `.env` y `.env.*` manteniendo únicamente la plantilla vacía `.env.example` (`RAWG_API_KEY=`). Durante la fase inicial se detectó la clave colocada por error en `.env.example` antes del primer commit de código y se trasladó a `.env` local (verificando con `git check-ignore -v .env`), usando siempre `git add` explícito y sin variables `VITE_*` sensibles.
 2. **En desarrollo y producción:** `RAWG_API_KEY` se lee exclusivamente en el servidor mediante `process.env.RAWG_API_KEY` dentro de `api/_lib/rawgClient.js` (y en el panel *Environment Variables* de Vercel en producción). Además, el proxy elimina las URLs `next`/`previous` crudas de RAWG que contienen `?key=...`.
-3. **Al inspeccionar con F12 (`Network`):** el navegador únicamente observa peticiones al mismo origen (`/api/games`, `/api/genres`, `/api/platforms`, `/api/games/:id`), reforzado por `Content-Security-Policy: connect-src 'self'`. Nunca aparecen ni `api.rawg.io` ni la `RAWG_API_KEY` en cabeceras, parámetros de URL, respuestas JSON ni en el bundle JavaScript descargado.
+3. **Al inspeccionar con F12 (`Network`):** el navegador únicamente observa peticiones al mismo origen (`/api/games`, `/api/genres`, `/api/platforms`, `/api/games/:id`), reforzado por `Content-Security-Policy: connect-src 'self'`. Verificado en producción (`https://appseguridad.vercel.app`):
+   - `GET /` y `GET /games/grand-theft-auto-v` devolvieron HTTP `200` con cabeceras `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY` y `Content-Security-Policy`.
+   - El bundle JS servido (`/assets/index-lW0mhe53.js`) y las respuestas de `/api/games`, `/api/genres`, `/api/platforms` y `/api/games/grand-theft-auto-v` no contienen ni `RAWG_API_KEY` ni `api.rawg.io`.
 
 ### ¿Qué vulnerabilidad o fallo de seguridad evitaste gracias a incluir la seguridad dentro de los artefactos de OpenSpec antes de programar?
 
