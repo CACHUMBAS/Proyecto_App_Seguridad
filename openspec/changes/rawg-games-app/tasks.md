@@ -2,12 +2,12 @@
 
 ## 1. Seguridad y Proxy Serverless (`feature/api-security`)
 
-- [ ] 1.1 Tarea de Seguridad 1: Verificar `.gitignore` (bloqueando `.env` y `.env.*`) y `.env.example` vacío (`RAWG_API_KEY=`) antes del primer commit con código de API mediante `git check-ignore -v .env` y revisión de diff
-- [ ] 1.2 Inicializar proyecto React + Vite (`package.json`, `vite.config.js`, `index.html`, `vercel.json` con cabeceras de seguridad) y verificar que `npm run build` compila sin errores y sin variables `VITE_*` sensibles
-- [ ] 1.3 Tarea de Seguridad 2: Implementar el módulo proxy serverless en `api/_lib/rawgClient.js` y `api/games.js` leyendo `process.env.RAWG_API_KEY`, validando parámetros (`page`, `page_size`), eliminando `key` de los enlaces de paginación `next`/`previous` y manejando errores HTTP `401` y `429`
-- [ ] 1.4 Configurar middleware proxy de desarrollo en `vite.config.js` para servir `/api/*` en local sin exponer `RAWG_API_KEY` al navegador y verificar con pruebas unitarias/integración (Vitest) las respuestas `200`, `400`, `405`, `401` y `429`
-- [ ] 1.5 Crear cliente HTTP frontend (`src/services/gamesApi.js`) y vista base con paginación básica contra `/api/games`, verificando en tests y en local que ninguna petición del cliente apunta a `api.rawg.io` ni contiene la clave
-- [ ] 1.6 Tarea de Seguridad 3 (módulo `api-security`): Buscar cadenas sensibles/variables `VITE_*` en archivos rastreados y ejecutar `npm audit` sin hallazgos críticos o altos pendientes antes de abrir PR
+- [x] 1.1 Tarea de Seguridad 1: Verificar `.gitignore` (bloqueando `.env` y `.env.*`) y `.env.example` vacío (`RAWG_API_KEY=`) antes del primer commit con código de API mediante `git check-ignore -v .env` y revisión de diff
+- [x] 1.2 Inicializar proyecto React + Vite (`package.json`, `vite.config.js`, `index.html`, `vercel.json` con cabeceras de seguridad) y verificar que `npm run build` compila sin errores y sin variables `VITE_*` sensibles
+- [x] 1.3 Tarea de Seguridad 2: Implementar el módulo proxy serverless en `api/_lib/rawgClient.js` y `api/games.js` leyendo `process.env.RAWG_API_KEY`, validando parámetros (`page`, `page_size`), eliminando `key` de los enlaces de paginación `next`/`previous` y manejando errores HTTP `401` y `429`
+- [x] 1.4 Configurar middleware proxy de desarrollo en `vite.config.js` para servir `/api/*` en local sin exponer `RAWG_API_KEY` al navegador y verificar con pruebas unitarias/integración (Vitest) las respuestas `200`, `400`, `405`, `401` y `429`
+- [x] 1.5 Crear cliente HTTP frontend (`src/services/gamesApi.js`) y vista base con paginación básica contra `/api/games`, verificando en tests y en local que ninguna petición del cliente apunta a `api.rawg.io` ni contiene la clave
+- [x] 1.6 Tarea de Seguridad 3 (módulo `api-security`): Buscar cadenas sensibles/variables `VITE_*` en archivos rastreados y ejecutar `npm audit` sin hallazgos críticos o altos pendientes antes de abrir PR
 
 ## 2. Catálogo y Tarjetas de Videojuegos (`feature/game-cards`)
 
