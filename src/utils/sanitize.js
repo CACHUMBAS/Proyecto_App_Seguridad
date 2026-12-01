@@ -1,3 +1,21 @@
+import DOMPurify from 'dompurify';
+
+const ALLOWED_DESCRIPTION_TAGS = ['p', 'br', 'strong', 'b', 'em', 'i', 'ul', 'ol', 'li', 'h3', 'h4'];
+
+/**
+ * Sanitizes external HTML descriptions using DOMPurify with a strict tag allowlist and zero attributes.
+ */
+export function sanitizeGameHtml(rawHtml) {
+  if (typeof rawHtml !== 'string' || !rawHtml.trim()) {
+    return '';
+  }
+
+  return DOMPurify.sanitize(rawHtml, {
+    ALLOWED_TAGS: ALLOWED_DESCRIPTION_TAGS,
+    ALLOWED_ATTR: []
+  }).trim();
+}
+
 /**
  * Validates that an external URL uses HTTPS strictly, rejecting javascript:, data:, http:, etc.
  */

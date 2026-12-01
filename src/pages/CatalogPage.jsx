@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import ErrorBanner from '../components/ErrorBanner.jsx';
 import GameCard from '../components/GameCard.jsx';
 import Pagination from '../components/Pagination.jsx';
@@ -6,6 +7,7 @@ import SearchFilterBar from '../components/SearchFilterBar.jsx';
 import { fetchGenres, fetchPlatforms, fetchPopularGames } from '../services/gamesApi.js';
 
 export default function CatalogPage() {
+  const navigate = useNavigate();
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
   const [genre, setGenre] = useState('');
@@ -137,7 +139,11 @@ export default function CatalogPage() {
         <>
           <div className="games-grid" aria-label="Catálogo de videojuegos">
             {games.map((game) => (
-              <GameCard key={game.id} game={game} />
+              <GameCard
+                key={game.id}
+                game={game}
+                onSelect={(idOrSlug) => navigate(`/games/${encodeURIComponent(idOrSlug)}`)}
+              />
             ))}
           </div>
 

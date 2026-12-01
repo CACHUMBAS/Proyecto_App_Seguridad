@@ -23,9 +23,9 @@
 
 ## 4. Ficha de Detalle y Sanitización DOM (`feature/game-detail`)
 
-- [ ] 4.1 Implementar endpoint proxy `api/games/[id].js` con validación estricta de `id`/slug y manejo de `404`/`401`/`429`, verificado con tests unitarios
-- [ ] 4.2 Añadir sanitización HTML con `dompurify` (`sanitizeGameHtml`) en `src/utils/sanitize.js` con lista blanca estricta de etiquetas y sin atributos peligrosos, verificando en tests la neutralización de `<script>`, `onerror=` y enlaces inseguros
-- [ ] 4.3 Implementar `GameDetailPage` (`src/pages/GameDetailPage.jsx`) y enrutado cliente (`/games/:id`) desde `GameCard` con botón de retorno, renderizado seguro de descripción y enlaces `https://` con `rel="noopener noreferrer"`, verificados con tests y `npm run build`
+- [x] 4.1 Implementar endpoint proxy `api/games/[id].js` con validación estricta de `id`/slug y manejo de `404`/`401`/`429`, verificado con tests unitarios
+- [x] 4.2 Añadir sanitización HTML con `dompurify` (`sanitizeGameHtml`) en `src/utils/sanitize.js` con lista blanca estricta de etiquetas y sin atributos peligrosos, verificando en tests la neutralización de `<script>`, `onerror=` y enlaces inseguros
+- [x] 4.3 Implementar `GameDetailPage` (`src/pages/GameDetailPage.jsx`) y enrutado cliente (`/games/:id`) desde `GameCard` con botón de retorno, renderizado seguro de descripción y enlaces `https://` con `rel="noopener noreferrer"`, verificados con tests y `npm run build`
 
 ## 5. Evaluación de Plataformas, Despliegue y Memoria (`chore/deployment`)
 
