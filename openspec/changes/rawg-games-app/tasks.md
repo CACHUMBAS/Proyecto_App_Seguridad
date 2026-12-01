@@ -29,7 +29,7 @@
 
 ## 5. Evaluación de Plataformas, Despliegue y Memoria (`chore/deployment`)
 
-- [ ] 5.1 Completar la tabla comparativa de plataformas (GitHub Pages, Vercel, Railway, Netlify y Render) incluyendo "Cuándo elegirla" y justificación en documentación del repositorio
-- [ ] 5.2 Tarea de Seguridad 3 (auditoría integral previa a producción): Ejecutar auditoría de secretos en el repositorio completo, `npm audit`, suite completa de tests (`npm test`) y compilación (`npm run build`)
+- [x] 5.1 Completar la tabla comparativa de plataformas (GitHub Pages, Vercel, Railway, Netlify y Render) incluyendo "Cuándo elegirla" y justificación en documentación del repositorio
+- [x] 5.2 Tarea de Seguridad 3 (auditoría integral previa a producción): Ejecutar auditoría de secretos en el repositorio completo, `npm audit`, suite completa de tests (`npm test`) y compilación (`npm run build`)
 - [ ] 5.3 Configurar despliegue continuo en Vercel con `RAWG_API_KEY` en Environment Variables (sin `.env` en Git) y verificar la URL pública de producción comprobando en DevTools Network (F12) que no queda expuesta la API Key
 - [ ] 5.4 Redactar la memoria final respondiendo las tres preguntas de decisión del enunciado y verificando que todos los criterios y tareas quedan marcados con `[x]`
