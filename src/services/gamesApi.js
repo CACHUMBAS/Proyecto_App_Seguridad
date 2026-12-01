@@ -10,14 +10,8 @@ export class ApiError extends Error {
   }
 }
 
-export async function fetchPopularGames({ page = 1, pageSize = 12, ordering = '-added', signal } = {}) {
-  const params = new URLSearchParams({
-    page: String(page),
-    page_size: String(pageSize),
-    ordering
-  });
-
-  const response = await fetch(`/api/games?${params.toString()}`, {
+async function requestProxyJson(path, { signal } = {}) {
+  const response = await fetch(path, {
     method: 'GET',
     headers: { Accept: 'application/json' },
     signal
@@ -34,9 +28,46 @@ export async function fetchPopularGames({ page = 1, pageSize = 12, ordering = '-
     const message =
       payload && typeof payload.error === 'string'
         ? payload.error
-        : `Error HTTP ${response.status} al cargar videojuegos.`;
+        : `Error HTTP ${response.status} al consultar el servidor.`;
     throw new ApiError(message, response.status);
   }
 
   return payload;
+}
+
+export async function fetchPopularGames({
+  page = 1,
+  pageSize = 12,
+  ordering = '-added',
+  search = '',
+  genres = '',
+  platforms = '',
+  signal
+} = {}) {
+  const params = new URLSearchParams({
+    page: String(page),
+    page_size: String(pageSize),
+    ordering
+  });
+
+  const cleanSearch = typeof search === 'string' ? search.trim() : '';
+  if (cleanSearch) {
+    params.set('search', cleanSearch);
+  }
+  if (genres) {
+    params.set('genres', String(genres));
+  }
+  if (platforms) {
+    params.set('platforms', String(platforms));
+  }
+
+  return requestProxyJson(`/api/games?${params.toString()}`, { signal });
+}
+
+export async function fetchGenres({ signal } = {}) {
+  return requestProxyJson('/api/genres', { signal });
+}
+
+export async function fetchPlatforms({ signal } = {}) {
+  return requestProxyJson('/api/platforms', { signal });
 }

@@ -7,7 +7,9 @@ import {
   MAX_PAGE_SIZE,
   normalizeGamesListResponse,
   parseBoundedInt,
-  parseOrdering
+  parseFilterList,
+  parseOrdering,
+  parseSearchTerm
 } from './_lib/rawgClient.js';
 
 export default async function handler(req, res) {
@@ -41,10 +43,34 @@ export default async function handler(req, res) {
     return;
   }
 
+  const searchResult = parseSearchTerm(query.search);
+  if (!searchResult.ok) {
+    applyApiSecurityHeaders(res);
+    res.status(400).json({ error: searchResult.error });
+    return;
+  }
+
+  const genresResult = parseFilterList(query.genres, 'genres', { numericOnly: false });
+  if (!genresResult.ok) {
+    applyApiSecurityHeaders(res);
+    res.status(400).json({ error: genresResult.error });
+    return;
+  }
+
+  const platformsResult = parseFilterList(query.platforms, 'platforms', { numericOnly: true });
+  if (!platformsResult.ok) {
+    applyApiSecurityHeaders(res);
+    res.status(400).json({ error: platformsResult.error });
+    return;
+  }
+
   const upstream = await fetchFromRawg('/games', {
     page: pageResult.value,
     page_size: pageSizeResult.value,
-    ordering: orderingResult.value
+    ordering: orderingResult.value,
+    search: searchResult.value || undefined,
+    genres: genresResult.value || undefined,
+    platforms: platformsResult.value || undefined
   });
 
   if (!upstream.ok) {
