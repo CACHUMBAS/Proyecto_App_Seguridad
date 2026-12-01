@@ -7,16 +7,20 @@ export default function GameCard({ game, onSelect }) {
   const visiblePlatforms = platforms.slice(0, 4);
   const hiddenPlatformsCount = Math.max(0, platforms.length - visiblePlatforms.length);
   const genres = Array.isArray(game.genres) ? game.genres.slice(0, 3) : [];
+  const hasDetailAction = typeof onSelect === 'function';
 
   const handleOpen = () => {
-    if (typeof onSelect === 'function') {
+    if (hasDetailAction) {
       onSelect(game.slug || game.id);
     }
   };
 
   return (
     <article className="game-card">
-      <div className="game-card-media">
+      <div
+        className={`game-card-media ${hasDetailAction ? 'is-clickable' : ''}`}
+        onClick={hasDetailAction ? handleOpen : undefined}
+      >
         {safeCover ? (
           <img
             src={safeCover}
@@ -29,12 +33,18 @@ export default function GameCard({ game, onSelect }) {
             <span>Sin portada</span>
           </div>
         )}
+        <div className="game-card-scrim" aria-hidden="true" />
         <span
           className={`metacritic-badge metacritic-${metacriticTier}`}
           aria-label={`Puntuación Metacritic: ${game.metacritic ?? 'N/A'}`}
         >
           {game.metacritic ?? 'N/A'}
         </span>
+        {typeof game.rating === 'number' && game.rating > 0 && (
+          <span className="rating-chip" aria-label={`Valoración ${game.rating.toFixed(1)} de 5`}>
+            ★ {game.rating.toFixed(1)}
+          </span>
+        )}
       </div>
 
       <div className="game-card-body">
@@ -64,9 +74,13 @@ export default function GameCard({ game, onSelect }) {
           <p className="game-card-genres">{genres.join(' · ')}</p>
         )}
 
-        {typeof onSelect === 'function' && (
+        {hasDetailAction && (
           <button type="button" className="btn-card-action" onClick={handleOpen}>
-            Ver ficha
+            <span>Ver ficha</span>
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 10h10" />
+              <path d="M11 6l4 4-4 4" />
+            </svg>
           </button>
         )}
       </div>

@@ -42,15 +42,32 @@ export default function SearchFilterBar({
           Buscar por nombre
         </label>
         <div className="search-input-group">
-          <input
-            id="game-search-input"
-            type="search"
-            className="filter-input"
-            placeholder="Ej. Elden Ring, Hades, Zelda..."
-            maxLength={100}
-            value={inputValue}
-            onChange={(e) => setInputValue(e.target.value)}
-          />
+          <div className="search-input-wrap">
+            <svg
+              className="search-icon"
+              viewBox="0 0 20 20"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="9" cy="9" r="6" />
+              <path d="M13.5 13.5L17 17" />
+            </svg>
+            <input
+              id="game-search-input"
+              type="search"
+              className="filter-input filter-input-with-icon"
+              placeholder="Ej. Elden Ring, Hades, Zelda..."
+              maxLength={100}
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+            />
+          </div>
           <button type="submit" className="btn-primary">
             Buscar
           </button>

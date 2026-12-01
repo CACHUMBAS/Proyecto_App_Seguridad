@@ -6,6 +6,8 @@ import Pagination from '../components/Pagination.jsx';
 import SearchFilterBar from '../components/SearchFilterBar.jsx';
 import { fetchGenres, fetchPlatforms, fetchPopularGames } from '../services/gamesApi.js';
 
+const SKELETON_COUNT = 8;
+
 export default function CatalogPage() {
   const navigate = useNavigate();
   const [page, setPage] = useState(1);
@@ -90,9 +92,20 @@ export default function CatalogPage() {
   const games = data?.results || [];
   const totalPages = data?.totalPages || 1;
   const hasFilters = Boolean(search || genre || platform);
+  const activeGenreName = genres.find((g) => g.slug === genre)?.name || genre;
+  const activePlatformName = platforms.find((p) => String(p.id) === platform)?.name || platform;
 
   return (
     <section className="catalog-section">
+      <div className="catalog-hero">
+        <div className="catalog-hero-copy">
+          <h2 className="hero-heading">Explora el catálogo de videojuegos</h2>
+          <p className="hero-lead">
+            Consulta los lanzamientos más populares, filtra por género o plataforma y abre cada ficha con sanitización DOM y protección de API Key en servidor.
+          </p>
+        </div>
+      </div>
+
       <SearchFilterBar
         search={search}
         genre={genre}
@@ -114,19 +127,43 @@ export default function CatalogPage() {
             <p className="section-subtitle">{data.count.toLocaleString('es-ES')} títulos disponibles</p>
           )}
         </div>
+
+        {hasFilters && (
+          <div className="active-filters" aria-label="Filtros activos">
+            {search && <span className="active-chip">Búsqueda: {search}</span>}
+            {genre && <span className="active-chip">Género: {activeGenreName}</span>}
+            {platform && <span className="active-chip">Plataforma: {activePlatformName}</span>}
+          </div>
+        )}
       </div>
 
       <ErrorBanner error={error} onRetry={() => setReloadNonce((n) => n + 1)} />
 
       {loading && (
-        <section className="status-banner" aria-live="polite">
-          <p>Cargando videojuegos...</p>
+        <section aria-live="polite" aria-label="Cargando videojuegos">
+          <p className="sr-only">Cargando videojuegos...</p>
+          <div className="games-grid">
+            {Array.from({ length: SKELETON_COUNT }).map((_, index) => (
+              <div key={index} className="skeleton-card" aria-hidden="true">
+                <div className="skeleton-media shimmer" />
+                <div className="skeleton-body">
+                  <div className="skeleton-line skeleton-title shimmer" />
+                  <div className="skeleton-line skeleton-pills shimmer" />
+                  <div className="skeleton-line skeleton-meta shimmer" />
+                  <div className="skeleton-line skeleton-btn shimmer" />
+                </div>
+              </div>
+            ))}
+          </div>
         </section>
       )}
 
       {!loading && !error && games.length === 0 && (
-        <section className="status-banner" aria-live="polite">
-          <p>No se encontraron videojuegos con los criterios seleccionados.</p>
+        <section className="status-banner empty-state" aria-live="polite">
+          <div>
+            <strong>Sin coincidencias</strong>
+            <p className="empty-state-text">No se encontraron videojuegos con los criterios seleccionados.</p>
+          </div>
           {hasFilters && (
             <button type="button" className="btn-secondary" onClick={handleReset}>
               Limpiar filtros
